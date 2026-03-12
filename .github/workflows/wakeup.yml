@@ -1,0 +1,15 @@
+name: 唤醒 AI 助手
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+jobs:
+  wake-up:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 访问 Space
+        run: |
+          echo "唤醒时间：$(date)"
+          curl -s https://ghjhfdrfdohubiytudfu-my-chat-ai.hf.space > /dev/null
